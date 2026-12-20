@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/site-header') %>
+<main id="main" class="container">
+  <div class="page-head mt-8">
+    <div><h1><%= f.category ? `${f.category} exercises` : f.muscle ? `Exercises for the ${f.muscle.toLowerCase()}` : 'Exercise library' %></h1><p><%= number(total) %> exercise<%= total == 1 ? '' : 's' %><%= filtered ? ' match your filters' : ' with muscles, equipment and instructions' %>.</p></div>
+  </div>
+  <div class="lib-layout">
+    <form class="filters" method="get" action="/exercises" role="search" data-filter-form>
+      <div class="field full"><label for="q">Search</label><div class="input-with-icon"><%- icon('search') %><input class="input" id="q" name="q" type="search" value="<%= f.q %>" placeholder="Bench press, squat…" maxlength="60"></div></div>
+      <div class="field"><label for="category">Body area</label><select class="select" id="category" name="category"><option value="">All</option><% filters.categories.forEach(function (c) { %><option <%= f.category === c ? 'selected' : '' %>><%= c %></option><% }) %></select></div>
+      <div class="field"><label for="muscle">Muscle</label><select class="select" id="muscle" name="muscle"><option value="">All</option><% filters.muscles.forEach(function (m) { %><option <%= f.muscle === m ? 'selected' : '' %>><%= m %></option><% }) %></select></div>
+      <div class="field"><label for="equipment">Equipment</label><select class="select" id="equipment" name="equipment"><option value="">All</option><% filters.equipment.forEach(function (q) { %><option <%= f.equipment === q ? 'selected' : '' %>><%= q %></option><% }) %></select></div>
+      <div class="row full"><button class="btn btn-primary" type="submit">Apply filters</button><% if (filtered) { %><a class="btn btn-ghost" href="/exercises">Clear</a><% } %></div>
+    </form>
+    <section aria-labelledby="results-h"><h2 class="visually-hidden" id="results-h">Results</h2>
+      <% if (exercises.length) { %>
+        <ul class="ex-grid"><% exercises.forEach(function (e) { %><%- include('partials/ex-card', { e }) %><% }) %></ul>
+        <% if (pages > 1) {
+             const qs = (p) => '?' + new URLSearchParams(Object.fromEntries(Object.entries({ ...f, page: p }).filter(([, v]) => v !== '' && v !== 1))).toString(); %>
+          <nav class="pagination" aria-label="Pages">
+            <% if (f.page > 1) { %><a class="btn btn-secondary" href="<%= qs(f.page - 1) %>" rel="prev"><%- icon('chevron-left') %>Previous</a><% } %>
+            <span class="muted small num">Page <%= f.page %> of <%= pages %></span>
+            <% if (f.page < pages) { %><a class="btn btn-secondary" href="<%= qs(f.page + 1) %>" rel="next">Next<%- icon('chevron-right') %></a><% } %>
+          </nav>
+        <% } %>
+      <% } else if (total == 0 && !filtered) { %>
+        <div class="empty"><%- icon('database') %><h2>The library is empty</h2><p>Exercises are imported from the wger database. An administrator can run the import from the admin page.</p></div>
+      <% } else { %>
+        <div class="empty"><%- icon('search') %><h2>No exercises match</h2><p>Try a shorter search term or remove a filter.</p><a class="btn btn-secondary" href="/exercises">Clear filters</a></div>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('partials/site-footer') %>
+<%- include('partials/public-end', { script: 'library' }) %>

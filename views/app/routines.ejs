@@ -1,0 +1,19 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head">
+  <div><h1>Routines</h1><p>Plans you repeat. Start one and the logger fills in the exercises and targets.</p></div>
+  <span class="spacer"></span>
+  <button class="btn btn-primary" type="button" data-new-routine><%- icon('plus') %>New routine</button>
+</div>
+<div data-routines><ul class="card-grid"><li class="skeleton sk-card"></li><li class="skeleton sk-card"></li><li class="skeleton sk-card"></li></ul></div>
+<dialog class="modal" id="new-routine" aria-labelledby="new-routine-title">
+  <form method="dialog" data-new-routine-form novalidate>
+    <div class="modal-head"><h2 id="new-routine-title">New routine</h2><span class="spacer"></span><button class="btn btn-ghost btn-icon btn-sm" value="cancel" formnovalidate type="submit"><%- icon('x') %><span class="visually-hidden">Close</span></button></div>
+    <div class="modal-body">
+      <div class="field"><label for="nr-title">Name</label><input class="input" id="nr-title" name="title" maxlength="80" required placeholder="Push day"><span class="field-error" data-err="title"></span></div>
+      <div class="field"><label for="nr-desc">Description <span class="muted">(optional)</span></label><textarea class="textarea" id="nr-desc" name="description" maxlength="1000" placeholder="What is this routine for?"></textarea><span class="field-error" data-err="description"></span></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn btn-primary" type="submit" value="save" data-save>Create and add exercises</button></div>
+  </form>
+</dialog>
+<%- include('../partials/app-end', { script: 'routines' }) %>

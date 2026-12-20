@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head">
+  <div><h1><%= welcome ? `Welcome, ${user.display_name.split(' ')[0]}` : `Hi, ${user.display_name.split(' ')[0]}` %></h1><p data-greeting><%= welcome ? 'Your logbook is ready. Start with a routine or jump straight into a workout.' : 'Here is how your training is going.' %></p></div>
+  <span class="spacer"></span>
+  <a class="btn btn-secondary" href="/app/routines"><%- icon('list-checks') %>Routines</a>
+  <a class="btn btn-primary" href="/app/workout"><%- icon(activeWorkout ? 'timer' : 'play') %><%= activeWorkout ? 'Continue workout' : 'Start workout' %></a>
+</div>
+<div data-dashboard>
+  <div class="stats"><div class="skeleton sk-block"></div><div class="skeleton sk-block"></div><div class="skeleton sk-block"></div><div class="skeleton sk-block"></div></div>
+  <div class="dash-grid"><div class="skeleton sk-card h-260"></div><div class="skeleton sk-card h-260"></div></div>
+</div>
+<%- include('../partials/app-end', { script: 'dashboard' }) %>

@@ -1,0 +1,15 @@
+<li>
+  <article class="ex-card">
+    <div class="ex-media">
+      <% if (e.image_url) { %><img src="<%= e.image_url %>" alt="" loading="lazy" decoding="async" width="400" height="300"><% } else { %><div class="ex-fallback"><span aria-hidden="true"><%= initials(e.name) %></span></div><% } %>
+    </div>
+    <div class="ex-body">
+      <h3><a href="/exercises/<%= e.slug %>"><%= e.name %></a></h3>
+      <div class="ex-tags">
+        <% if (e.source === 'custom') { %><span class="badge badge-warning">My exercise</span><% } %>
+        <% (e.muscles || []).slice(0, 2).forEach(function (m) { %><span class="badge badge-blue"><%= m %></span><% }) %>
+        <% (e.equipment || []).slice(0, 1).forEach(function (q) { %><span class="badge"><%= q.startsWith('none') ? 'Bodyweight' : q %></span><% }) %>
+      </div>
+    </div>
+  </article>
+</li>

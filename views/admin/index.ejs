@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head"><div><h1>Admin</h1><p>Users, content and the exercise import from wger.</p></div></div>
+<div data-admin-stats class="stats mb-6"><div class="skeleton sk-block"></div><div class="skeleton sk-block"></div><div class="skeleton sk-block"></div><div class="skeleton sk-block"></div></div>
+<section class="card mb-6" aria-labelledby="a-sync">
+  <div class="card-head"><h2 id="a-sync">Exercise import</h2><span class="spacer"></span><button class="btn btn-primary btn-sm" type="button" data-sync><%- icon('refresh-cw') %>Import from wger now</button></div>
+  <p class="muted small">Downloads all English exercises from the wger API on the server and updates the library. Existing exercises are updated, nothing is deleted. Takes up to a minute.</p>
+  <div data-sync-log><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div></div>
+</section>
+<section aria-labelledby="a-users">
+  <div class="row mb-3"><h2 class="m-0" id="a-users">Users</h2><span class="spacer"></span>
+    <form class="minw-240" data-user-search role="search"><label class="visually-hidden" for="u-q">Search users</label><div class="input-with-icon"><%- icon('search') %><input class="input" id="u-q" name="q" type="search" placeholder="Name or email" maxlength="60"></div></form>
+  </div>
+  <div data-users><div class="skeleton sk-card"></div></div>
+</section>
+<%- include('../partials/app-end', { script: 'admin' }) %>

@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/site-header') %>
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/exercises">Exercises</a></li><% if (ex.category) { %><li><a href="/exercises?category=<%= encodeURIComponent(ex.category) %>"><%= ex.category %></a></li><% } %><li aria-current="page"><%= ex.name %></li></ol></nav>
+  <div class="ex-detail">
+    <article>
+      <h1><%= ex.name %></h1>
+      <div class="row mb-5">
+        <% if (ex.source === 'custom') { %><span class="badge badge-warning">My exercise</span><% } %>
+        <% primary.forEach(function (m) { %><span class="badge badge-blue"><%= m %></span><% }) %>
+        <% ex.equipment.forEach(function (q) { %><span class="badge"><%= q.startsWith('none') ? 'Bodyweight' : q %></span><% }) %>
+      </div>
+      <div class="ex-media mb-6">
+        <% if (ex.image_url) { %><img src="<%= ex.image_url %>" alt="<%= ex.name %> demonstration" width="800" height="600"><% } else { %><div class="ex-fallback"><span class="fs-3" aria-hidden="true"><%= initials(ex.name) %></span></div><% } %>
+      </div>
+      <h2>How to do it</h2>
+      <div class="prose">
+        <% const ps = paragraphs(ex.description); if (ps.length) { ps.forEach(function (p) { %><p><%= p %></p><% }) } else { %><p class="muted">No written instructions are available for this exercise yet.</p><% } %>
+      </div>
+      <% if (ex.source === 'wger') { %>
+        <p class="small muted mt-6">Source: <a href="https://wger.de/en/exercise/<%= ex.wger_id %>/view/" rel="noopener">wger exercise #<%= ex.wger_id %></a><% if (ex.license_name) { %>, <%= ex.license_name %><% } %><% if (ex.license_author) { %>, by <%= ex.license_author %><% } %>.<% if (ex.image_author) { %> Image by <%= ex.image_author %>.<% } %></p>
+      <% } %>
+    </article>
+    <aside class="stack">
+      <div class="card">
+        <dl class="facts">
+          <% if (ex.category) { %><div><dt>Body area</dt><dd><%= ex.category %></dd></div><% } %>
+          <div><dt>Primary muscles</dt><dd><% if (primary.length) { primary.forEach(function (m) { %><span class="badge badge-blue"><%= m %></span><% }) } else { %><span class="muted">Not specified</span><% } %></dd></div>
+          <% const sec = ex.muscles.filter((m) => !m.is_primary); if (sec.length) { %><div><dt>Secondary muscles</dt><dd><% sec.forEach(function (m) { %><span class="badge"><%= m.name %></span><% }) %></dd></div><% } %>
+          <div><dt>Equipment</dt><dd><% if (ex.equipment.length) { ex.equipment.forEach(function (q) { %><span class="badge"><%= q.startsWith('none') ? 'Bodyweight' : q %></span><% }) } else { %><span class="muted">None</span><% } %></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h2 class="h-xs">Track this exercise</h2>
+        <% if (user) { %>
+          <p class="small muted">Add it to one of your routines, or to the workout you're doing now.</p>
+          <div class="stack-tight" data-ex-actions data-exercise-id="<%= ex.id %>" data-exercise-name="<%= ex.name %>">
+            <button class="btn btn-primary btn-block" type="button" data-add-routine><%- icon('plus') %>Add to a routine</button>
+            <button class="btn btn-secondary btn-block" type="button" data-add-workout><%- icon('play') %>Add to current workout</button>
+            <a class="btn btn-ghost btn-block" href="/app/progress?exercise=<%= ex.id %>"><%- icon('trending-up') %>See my progress</a>
+          </div>
+        <% } else { %>
+          <p class="small muted">Log your sets and Ironworks will track your best lift and estimated one-rep max.</p>
+          <a class="btn btn-primary btn-block" href="/register?next=<%= encodeURIComponent('/exercises/' + ex.slug) %>">Create a free account</a>
+        <% } %>
+      </div>
+    </aside>
+  </div>
+  <% if (related.length) { %>
+    <section class="section"><div class="section-head"><h2>Similar exercises</h2></div><ul class="ex-grid"><% related.forEach(function (e) { %><%- include('partials/ex-card', { e }) %><% }) %></ul></section>
+  <% } %>
+</main>
+<%- include('partials/site-footer') %>
+<%- include('partials/public-end', { script: user ? 'exercise' : null }) %>

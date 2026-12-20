@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head">
+  <div><h1>Goals</h1><p>Pick a lift and a target weight. Ironworks marks the goal done when you hit it.</p></div>
+  <span class="spacer"></span>
+  <button class="btn btn-primary" type="button" data-new-goal><%- icon('plus') %>New goal</button>
+</div>
+<div data-goals><div class="card-grid grid"><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div></div></div>
+<dialog class="modal" id="new-goal" aria-labelledby="new-goal-title">
+  <form method="dialog" data-goal-form novalidate>
+    <div class="modal-head"><h2 id="new-goal-title">New goal</h2><span class="spacer"></span><button class="btn btn-ghost btn-icon btn-sm" value="cancel" formnovalidate type="submit"><%- icon('x') %><span class="visually-hidden">Close</span></button></div>
+    <div class="modal-body">
+      <div class="field"><span class="label" id="g-ex-label">Exercise</span><input type="hidden" name="exerciseId"><button class="btn btn-secondary btn-block jc-between" type="button" aria-labelledby="g-ex-label g-ex-name" data-pick-exercise><span id="g-ex-name">Choose an exercise</span><%- icon('chevron-down') %></button><span class="field-error" data-err="exerciseId"></span></div>
+      <div class="form-grid">
+        <div class="field"><label for="g-target">Target weight (<%= unit %>)</label><input class="input num" id="g-target" name="target" type="number" inputmode="decimal" min="1" step="0.5" required><span class="field-error" data-err="targetKg"></span></div>
+        <div class="field"><label for="g-date">By date <span class="muted">(optional)</span></label><input class="input" id="g-date" name="targetDate" type="date"><span class="field-error" data-err="targetDate"></span></div>
+      </div>
+      <p class="hint" data-goal-best></p>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn btn-primary" type="submit" value="save" data-save>Save goal</button></div>
+  </form>
+</dialog>
+<%- include('../partials/app-end', { script: 'goals' }) %>

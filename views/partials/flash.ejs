@@ -1,0 +1,3 @@
+<% if (flash) { %>
+  <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>" role="status"><%- icon(flash.type === 'error' ? 'triangle-alert' : 'circle-check') %><p><%= flash.message %></p></div>
+<% } %>

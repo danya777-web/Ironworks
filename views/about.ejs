@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/site-header') %>
+<main id="main" class="container content">
+  <h1>How Ironworks works</h1>
+  <p>Ironworks is a logbook for strength training. It is built for one job: making it quick to record what you lift, so you can see whether you are getting stronger.</p>
+  <h2>Routines</h2>
+  <p>A routine is a list of exercises with a target number of sets, a rep range and a rest time. You can keep routines private or share them with a public link that anyone can copy.</p>
+  <h2>Workouts</h2>
+  <p>Start a workout from a routine or from scratch. For each exercise the logger shows the sets you did last time and fills in the weight. When you log a set, the rest timer starts. The plate calculator shows which plates to put on each side of the bar.</p>
+  <h2>Personal records</h2>
+  <p>For every exercise Ironworks keeps two records: the heaviest weight you lifted, and your best estimated one-rep max (e1RM). The e1RM uses the Epley formula, <span class="num">weight × (1 + reps ÷ 30)</span>, which lets you compare a set of 5 with a set of 8. Warm-up sets are never counted.</p>
+  <h2>Exercise library</h2>
+  <p>The exercises, muscles, equipment and images come from <a href="https://wger.de" rel="noopener">wger</a>, an open-source fitness database. Ironworks imports them through the wger API on its server and stores a copy, so the library stays fast even when wger is slow. Each exercise page shows its licence and author. You can also add your own exercises; only you can see them.</p>
+  <h2>Units</h2>
+  <p>Weights are stored in kilograms. If you choose pounds in settings, every weight is shown and entered in pounds and converted exactly (1 lb = 0.45359237 kg).</p>
+  <p><a class="btn btn-primary" href="<%= user ? '/app' : '/register' %>"><%= user ? 'Open my logbook' : 'Create a free account' %></a></p>
+</main>
+<%- include('partials/site-footer') %>
+<%- include('partials/public-end') %>

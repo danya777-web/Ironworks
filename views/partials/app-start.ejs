@@ -1,0 +1,49 @@
+<%
+  const links = [
+    ['dashboard', '/app', 'layout-dashboard', 'Dashboard'],
+    ['routines', '/app/routines', 'list-checks', 'Routines'],
+    ['history', '/app/history', 'history', 'History'],
+    ['progress', '/app/progress', 'trending-up', 'Progress'],
+    ['goals', '/app/goals', 'target', 'Goals'],
+  ];
+  const cur = (p) => (page === p ? 'aria-current="page"' : '');
+%>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <nav class="sidebar" aria-label="App navigation">
+    <a class="brand" href="/app" aria-label="Ironworks dashboard"><svg aria-hidden="true"><use href="/img/icons.svg#logo"></use></svg>Ironworks</a>
+    <a class="btn btn-primary side-cta" href="/app/workout"><%- icon(activeWorkout ? 'timer' : 'play') %><%= activeWorkout ? 'Continue workout' : 'Start workout' %></a>
+    <% links.forEach(function (l) { %><a class="side-link" href="<%= l[1] %>" <%- cur(l[0]) %>><%- icon(l[2]) %><%= l[3] %></a><% }) %>
+    <div class="side-sep"></div>
+    <a class="side-link" href="/exercises"><%- icon('book-open') %><span class="side-label">Exercise library</span></a>
+    <a class="side-link" href="/app/notifications" <%- cur('notifications') %>><%- icon('bell') %><span class="side-label">Notifications</span><% if (unread) { %><span class="count" data-unread><%= unread %><span class="visually-hidden"> unread</span></span><% } %></a>
+    <a class="side-link" href="/app/settings" <%- cur('settings') %>><%- icon('settings') %><span class="side-label">Settings</span></a>
+    <% if (user.role === 'admin') { %><a class="side-link" href="/admin" <%- cur('admin') %>><%- icon('shield') %><span class="side-label">Admin</span></a><% } %>
+    <div class="side-user">
+      <span class="avatar" aria-hidden="true"><%= initials(user.display_name) %></span>
+      <div class="grow"><div class="side-user-name"><%= user.display_name %></div><div class="side-user-mail"><%= user.email %></div></div>
+      <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-ghost btn-icon btn-sm" type="submit" title="Log out"><%- icon('log-out') %><span class="visually-hidden">Log out</span></button></form>
+    </div>
+  </nav>
+  <div>
+    <header class="app-topbar">
+      <a class="brand" href="/app" aria-label="Ironworks dashboard"><svg aria-hidden="true"><use href="/img/icons.svg#logo"></use></svg>Ironworks</a>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost btn-icon" href="/app/notifications" title="Notifications"><%- icon('bell') %><span class="visually-hidden">Notifications<%= unread ? ` (${unread} unread)` : '' %></span><% if (unread) { %><span class="count dot-count"><%= unread %></span><% } %></a>
+      <div class="menu">
+        <button class="btn btn-ghost btn-icon" type="button" aria-expanded="false" aria-haspopup="true" data-menu><span class="avatar avatar-sm" aria-hidden="true"><%= initials(user.display_name) %></span><span class="visually-hidden">Account menu</span></button>
+        <ul class="menu-list" hidden>
+          <li><a href="/exercises"><%- icon('book-open') %>Exercise library</a></li>
+          <li><a href="/app/goals"><%- icon('target') %>Goals</a></li>
+          <li><a href="/app/settings"><%- icon('settings') %>Settings</a></li>
+          <% if (user.role === 'admin') { %><li><a href="/admin"><%- icon('shield') %>Admin</a></li><% } %>
+          <li><form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit"><%- icon('log-out') %>Log out</button></form></li>
+        </ul>
+      </div>
+    </header>
+    <main class="main" id="main">
+      <% if (activeWorkout && page !== 'workout') { %>
+        <a class="active-banner" href="/app/workout"><span class="pulse" aria-hidden="true"></span><strong><%= activeWorkout.title %></strong><span class="muted small inherit dim">in progress</span><span class="spacer"></span>Continue<%- icon('chevron-right') %></a>
+      <% } %>
+      <%- include('flash') %>

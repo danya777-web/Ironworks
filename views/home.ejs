@@ -1,0 +1,97 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/site-header') %>
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <% if (notice) { %><div class="alert alert-info" role="status"><%- icon('info') %><p><%= notice %></p></div><% } %>
+        <h1>Every set, on the record.</h1>
+        <p class="hero-lead">Ironworks is a free strength training logbook. Plan your routines, log a set in two taps between lifts, and watch your personal records climb week after week.</p>
+        <div class="hero-cta">
+          <% if (user) { %>
+            <a class="btn btn-primary btn-lg" href="/app/workout"><%- icon('play') %>Start a workout</a>
+            <a class="btn btn-secondary btn-lg" href="/app">Open my logbook</a>
+          <% } else { %>
+            <a class="btn btn-primary btn-lg" href="/register">Create a free account</a>
+            <a class="btn btn-secondary btn-lg" href="/exercises">Browse exercises</a>
+          <% } %>
+        </div>
+        <div class="hero-facts">
+          <div><strong class="num"><%= number(counts.exercises) %></strong><span>exercises in the library</span></div>
+          <div><strong class="num"><%= number(counts.muscles) %></strong><span>muscle groups</span></div>
+          <div><strong>Free</strong><span>no ads, export any time</span></div>
+        </div>
+      </div>
+      <div class="hero-panel" data-hero-bar>
+        <div class="hero-panel-head">
+          <span class="badge badge-blue"><%- icon('dumbbell') %>Plate calculator</span>
+          <span class="muted small">Olympic bar, 20 kg</span>
+        </div>
+        <p class="hero-weight num m-0 mt-4 mb-1" aria-live="polite"><span data-total>100</span><small> kg</small></p>
+        <p class="muted small m-0" data-per-side>Each side: 25 + 15</p>
+        <svg class="barbell mt-2" viewBox="0 0 640 220" role="img" aria-label="Barbell loaded with plates" data-barbell></svg>
+        <div class="hero-controls">
+          <button class="btn btn-secondary" type="button" data-step="-2.5"><%- icon('minus') %>2.5</button>
+          <button class="btn btn-secondary" type="button" data-step="2.5"><%- icon('plus') %>2.5</button>
+          <button class="btn btn-secondary" type="button" data-step="10"><%- icon('plus') %>10</button>
+          <span class="spacer"></span>
+          <span class="muted small">Shown for every set you log</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Built for the minute between sets</h2><p>Big targets, last session's numbers in view, and nothing you need to type twice.</p></div></div>
+      <div class="features">
+        <div class="feature"><%- icon('timer') %><h3>Fast set logging</h3><p>Weight and reps start from what you lifted last time. Log the set and the rest timer starts on its own.</p></div>
+        <div class="feature"><%- icon('trophy') %><h3>Personal records, automatically</h3><p>Ironworks tracks your heaviest lift and estimated one-rep max for every exercise and tells you when you beat them.</p></div>
+        <div class="feature"><%- icon('trending-up') %><h3>Progress you can see</h3><p>Charts per exercise, a training calendar, weekly volume and the muscles you hit this week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>From plan to PR in three steps</h2></div></div>
+      <ol class="steps">
+        <li><h3>Build a routine</h3><p>Pick exercises from the library, set sets, rep ranges and rest times.</p></li>
+        <li><h3>Train and log</h3><p>Start the routine at the gym and log each set. Works on any phone browser.</p></li>
+        <li><h3>Review and repeat</h3><p>See what improved, set a goal for your next lift and go again next week.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <% if (featured.length) { %>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>From the exercise library</h2><p>Muscles worked, equipment and instructions for every movement.</p></div><span class="spacer"></span><a class="btn btn-secondary" href="/exercises">See all exercises<%- icon('chevron-right') %></a></div>
+      <ul class="ex-grid"><% featured.forEach(function (e) { %><%- include('partials/ex-card', { e }) %><% }) %></ul>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (publicRoutines.length) { %>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Routines shared by lifters</h2><p>Copy one into your account and make it yours.</p></div></div>
+      <ul class="card-grid">
+        <% publicRoutines.forEach(function (r) { %>
+          <li class="card routine-card"><h3><a href="/routines/<%= r.slug %>"><%= r.title %></a></h3><p class="routine-exs"><%= r.description || '' %></p><div class="routine-foot"><span class="badge"><%= r.exercise_count %> exercises</span><span class="muted small">by <%= r.owner_name %></span></div></li>
+        <% }) %>
+      </ul>
+    </div>
+  </section>
+  <% } %>
+
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Your next session starts with the first set.</h2><p>Free, private by default, and your data exports to CSV whenever you want.</p></div>
+      <a class="btn btn-primary btn-lg" href="<%= user ? '/app/workout' : '/register' %>"><%= user ? 'Start a workout' : 'Create a free account' %></a>
+    </div>
+  </div>
+</main>
+<%- include('partials/site-footer') %>
+<%- include('partials/public-end', { script: 'home' }) %>

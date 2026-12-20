@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head"><div><h1>Progress</h1><p>How each lift has developed over time.</p></div></div>
+<% if (trained.length) { %>
+  <div class="row mb-4 ai-end">
+    <div class="field m-0 grow minw-240 maxw-420"><label for="p-ex">Exercise</label>
+      <select class="select" id="p-ex" data-progress-select>
+        <% trained.forEach(function (t) { %><option value="<%= t.id %>" <%= (selected ? selected === t.id : trained[0].id === t.id) ? 'selected' : '' %>><%= t.name %> (<%= t.sessions %>)</option><% }) %>
+      </select>
+    </div>
+    <span class="spacer"></span>
+    <div class="segmented" role="radiogroup" aria-label="Metric" data-metric>
+      <label><input type="radio" name="metric" value="e1rm" checked><span>Est. 1RM</span></label>
+      <label><input type="radio" name="metric" value="topWeight"><span>Top weight</span></label>
+      <label><input type="radio" name="metric" value="volume"><span>Volume</span></label>
+    </div>
+  </div>
+  <div data-progress><div class="skeleton sk-card h-340"></div></div>
+<% } else { %>
+  <div class="empty"><%- icon('trending-up') %><h2>No progress to show yet</h2><p>Finish a workout with at least one logged set and your charts will appear here.</p><a class="btn btn-primary" href="/app/workout"><%- icon('play') %>Start a workout</a></div>
+<% } %>
+<%- include('../partials/app-end', { script: trained.length ? 'progress' : null }) %>

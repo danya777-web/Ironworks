@@ -1,0 +1,16 @@
+    </main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="App navigation">
+  <a class="tab-link" href="/app" <%- page === 'dashboard' ? 'aria-current="page"' : '' %>><%- icon('layout-dashboard') %>Home</a>
+  <a class="tab-link" href="/app/routines" <%- page === 'routines' ? 'aria-current="page"' : '' %>><%- icon('list-checks') %>Routines</a>
+  <div class="tab-start"><a href="/app/workout" aria-label="<%= activeWorkout ? 'Continue workout' : 'Start workout' %>" <%- page === 'workout' ? 'aria-current="page"' : '' %>><%- icon(activeWorkout ? 'timer' : 'plus') %></a></div>
+  <a class="tab-link" href="/app/history" <%- page === 'history' ? 'aria-current="page"' : '' %>><%- icon('history') %>History</a>
+  <a class="tab-link" href="/app/progress" <%- page === 'progress' ? 'aria-current="page"' : '' %>><%- icon('trending-up') %>Progress</a>
+</nav>
+<div class="toasts" role="status" aria-live="polite" data-toasts></div>
+<script type="application/json" id="client-config"><%- jsonForScript(clientConfig) %></script>
+<script type="module" src="/js/shell.js"></script>
+<% if (typeof script !== 'undefined' && script) { %><script type="module" src="/js/pages/<%= script %>.js"></script><% } %>
+</body>
+</html>

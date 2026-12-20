@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/site-header') %>
+<main id="main" class="container error-page">
+  <div class="error-code num" aria-hidden="true"><%= status %></div>
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+  <div class="row jc-center">
+    <a class="btn btn-primary" href="<%= user ? '/app' : '/' %>"><%= user ? 'Go to my dashboard' : 'Go to the home page' %></a>
+    <a class="btn btn-secondary" href="/exercises">Browse exercises</a>
+  </div>
+</main>
+<%- include('partials/site-footer') %>
+<%- include('partials/public-end') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<%
+  const v = values || { displayName: user.display_name, unit: user.unit, barWeight: weight(user.bar_weight_kg, false).replace(/,/g, ''), bodyweight: user.bodyweight_kg ? weight(user.bodyweight_kg, false).replace(/,/g, '') : '' };
+  const err = (k) => (errors[k] ? `aria-invalid="true" aria-describedby="${k}-err"` : '');
+%>
+<div class="page-head"><div><h1>Settings</h1><p>Your profile, units and account.</p></div></div>
+<div class="stack maxw-720">
+  <section class="card" aria-labelledby="s-profile">
+    <h2 id="s-profile">Profile and units</h2>
+    <form method="post" action="/app/settings/profile" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-grid">
+        <div class="field full <%= errors.displayName ? 'has-error' : '' %>"><label for="displayName">Name</label><input class="input" id="displayName" name="displayName" value="<%= v.displayName %>" maxlength="50" required <%- err('displayName') %>><span class="field-error" id="displayName-err"><%= errors.displayName || '' %></span></div>
+        <div class="field full"><span class="label" id="unit-label">Weight unit</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="unit-label"><label><input type="radio" name="unit" value="kg" <%= v.unit === 'kg' ? 'checked' : '' %>><span>Kilograms</span></label><label><input type="radio" name="unit" value="lb" <%= v.unit === 'lb' ? 'checked' : '' %>><span>Pounds</span></label></div>
+          <span class="hint">Weights below are in your current unit (<%= unit %>).</span>
+        </div>
+        <div class="field <%= errors.barWeight ? 'has-error' : '' %>"><label for="barWeight">Bar weight</label><input class="input num" id="barWeight" name="barWeight" type="number" inputmode="decimal" step="0.5" min="0" value="<%= v.barWeight %>" required <%- err('barWeight') %>><span class="hint">Used by the plate calculator. Olympic bar: 20 kg / 45 lb.</span><span class="field-error" id="barWeight-err"><%= errors.barWeight || '' %></span></div>
+        <div class="field <%= errors.bodyweight ? 'has-error' : '' %>"><label for="bodyweight">Bodyweight <span class="muted">(optional)</span></label><input class="input num" id="bodyweight" name="bodyweight" type="number" inputmode="decimal" step="0.1" value="<%= v.bodyweight %>" <%- err('bodyweight') %>><span class="field-error" id="bodyweight-err"><%= errors.bodyweight || '' %></span></div>
+      </div>
+      <button class="btn btn-primary" type="submit" data-busy>Save changes</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="s-password">
+    <h2 id="s-password">Password</h2>
+    <form method="post" action="/app/settings/password" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="email" name="username" value="<%= user.email %>" autocomplete="username" hidden>
+      <div class="field <%= errors.currentPassword ? 'has-error' : '' %>"><label for="currentPassword">Current password</label><input class="input" id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required <%- err('currentPassword') %>><span class="field-error" id="currentPassword-err"><%= errors.currentPassword || '' %></span></div>
+      <div class="form-grid">
+        <div class="field <%= errors.newPassword ? 'has-error' : '' %>"><label for="newPassword">New password</label><input class="input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" required <%- err('newPassword') %>><span class="hint">At least 8 characters, with a letter and a number.</span><span class="field-error" id="newPassword-err"><%= errors.newPassword || '' %></span></div>
+        <div class="field <%= errors.confirmPassword ? 'has-error' : '' %>"><label for="confirmPassword">Repeat new password</label><input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required <%- err('confirmPassword') %>><span class="field-error" id="confirmPassword-err"><%= errors.confirmPassword || '' %></span></div>
+      </div>
+      <button class="btn btn-secondary" type="submit" data-busy>Change password</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="s-data">
+    <h2 id="s-data">Your data</h2>
+    <p class="muted">Download every set you have logged as a CSV file that opens in Excel or Google Sheets.</p>
+    <a class="btn btn-secondary" href="/app/settings/export.csv" download><%- icon('download') %>Download CSV</a>
+  </section>
+
+  <section class="card card-danger" aria-labelledby="s-delete">
+    <h2 id="s-delete">Delete account</h2>
+    <p class="muted">This permanently deletes your account, routines, workouts and goals. It cannot be undone.</p>
+    <form method="post" action="/app/settings/delete" novalidate data-confirm="Delete your account and all your training data? This cannot be undone.">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field <%= errors.deletePassword ? 'has-error' : '' %> maxw-340"><label for="deletePassword">Confirm with your password</label><input class="input" id="deletePassword" name="password" type="password" autocomplete="current-password" required <%- err('deletePassword') %>><span class="field-error" id="deletePassword-err"><%= errors.deletePassword || '' %></span></div>
+      <button class="btn btn-danger" type="submit"><%- icon('trash-2') %>Delete my account</button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/app-end') %>

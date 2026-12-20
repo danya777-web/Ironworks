@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/site-header') %>
+<main id="main" class="auth">
+  <%- include('side') %>
+  <div class="auth-main">
+    <div class="auth-box">
+      <h1>Log in</h1>
+      <% if (errors._form) { %><div class="alert alert-error" role="alert"><%- icon('triangle-alert') %><p><%= errors._form %></p></div><% } %>
+      <form method="post" action="/login" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <div class="field <%= errors.email ? 'has-error' : '' %>">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required value="<%= values.email || '' %>" <%- errors.email ? 'aria-invalid="true" aria-describedby="email-err"' : '' %> autofocus>
+          <span class="field-error" id="email-err"><%= errors.email || '' %></span>
+        </div>
+        <div class="field <%= errors.password ? 'has-error' : '' %>">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required <%- errors.password ? 'aria-invalid="true" aria-describedby="password-err"' : '' %>>
+          <span class="field-error" id="password-err"><%= errors.password || '' %></span>
+        </div>
+        <label class="check mb-5"><input type="checkbox" name="remember" value="1" checked>Keep me logged in for 30 days</label>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" data-busy>Log in</button>
+      </form>
+      <p class="auth-switch">New to Ironworks? <a href="/register<%= next !== '/app' ? '?next=' + encodeURIComponent(next) : '' %>">Create an account</a></p>
+      <div class="alert alert-info demo-hint"><%- icon('info') %><p>Want to look around first? Use the demo account: <strong>demo@ironworks.app</strong> / <strong>Demo12345</strong></p></div>
+    </div>
+  </div>
+</main>
+<%- include('../partials/public-end') %>

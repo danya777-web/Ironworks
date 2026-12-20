@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head"><div><h1>History</h1><p data-history-count>Every workout you have finished.</p></div></div>
+<form class="history-filters" data-history-filters role="search">
+  <div class="field full"><label for="h-q">Search</label><div class="input-with-icon"><%- icon('search') %><input class="input" id="h-q" name="q" type="search" placeholder="Workout or exercise name" maxlength="60"></div></div>
+  <div class="field"><label for="h-from">From</label><input class="input" id="h-from" name="from" type="date"></div>
+  <div class="field"><label for="h-to">To</label><input class="input" id="h-to" name="to" type="date"></div>
+  <button class="btn btn-ghost" type="reset">Clear</button>
+</form>
+<div data-history><div class="w-list"><div class="skeleton sk-block h-84"></div><div class="skeleton sk-block h-84"></div><div class="skeleton sk-block h-84"></div></div></div>
+<%- include('../partials/app-end', { script: 'history' }) %>

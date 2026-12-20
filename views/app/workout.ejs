@@ -1,0 +1,8 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="logger" data-logger data-workout-id="<%= workoutId %>">
+  <div class="skeleton sk-title"></div>
+  <div class="skeleton sk-card h-240 mb-4"></div>
+  <div class="skeleton sk-card h-240"></div>
+</div>
+<%- include('../partials/app-end', { script: 'workout' }) %>

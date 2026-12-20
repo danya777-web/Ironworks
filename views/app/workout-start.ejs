@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head"><div><h1>Start a workout</h1><p>Pick a routine to follow, or start empty and add exercises as you go.</p></div></div>
+<div class="card mb-6 card-row">
+  <div class="grow minw-220"><h2 class="h-sm m-0">Empty workout</h2><p class="muted small m-0 mt-1">Add exercises one by one while you train.</p></div>
+  <button class="btn btn-primary" type="button" data-start><%- icon('play') %>Start empty workout</button>
+</div>
+<h2>Your routines</h2>
+<% if (routines.length) { %>
+  <ul class="start-grid">
+    <% routines.forEach(function (r) { %>
+      <li class="card routine-card">
+        <h3><%= r.title %></h3>
+        <p class="routine-exs"><%= (r.exercise_names || []).join(', ') || 'No exercises yet' %></p>
+        <div class="routine-foot">
+          <span class="badge num"><%= r.exercise_count %> exercises · <%= r.set_count %> sets</span>
+          <% if (r.last_used) { %><span class="muted small">Last: <%= date(r.last_used, { day: 'numeric', month: 'short' }) %></span><% } %>
+          <span class="spacer"></span>
+          <button class="btn btn-primary btn-sm" type="button" data-start="<%= r.id %>" <%= Number(r.exercise_count) ? '' : 'disabled' %>><%- icon('play') %>Start</button>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+<% } else { %>
+  <div class="empty"><%- icon('list-checks') %><h3>No routines yet</h3><p>A routine is a list of exercises you repeat, like "Push day". Create one to start workouts with a single tap.</p><a class="btn btn-secondary" href="/app/routines">Create a routine</a></div>
+<% } %>
+<%- include('../partials/app-end', { script: 'workout-start' }) %>

@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<div class="page-head">
+  <div><h1>Notifications</h1><p>New records, goals reached and account messages.</p></div>
+  <span class="spacer"></span>
+  <button class="btn btn-secondary" type="button" data-read-all hidden><%- icon('check') %>Mark all as read</button>
+</div>
+<div data-notifications><div class="card"><div class="skeleton sk-line"></div><div class="skeleton sk-line w-60"></div><div class="skeleton sk-line"></div></div></div>
+<%- include('../partials/app-end', { script: 'notifications' }) %>

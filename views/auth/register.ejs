@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/site-header') %>
+<main id="main" class="auth">
+  <%- include('side') %>
+  <div class="auth-main">
+    <div class="auth-box">
+      <h1>Create your account</h1>
+      <form method="post" action="/register" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <% const f = (name, label, type, ac, hint) => { %>
+          <div class="field <%= errors[name] ? 'has-error' : '' %>">
+            <label for="<%= name %>"><%= label %></label>
+            <input class="input" id="<%= name %>" name="<%= name %>" type="<%= type %>" autocomplete="<%= ac %>" required value="<%= type === 'password' ? '' : (values[name] || '') %>" <%- errors[name] ? `aria-invalid="true" aria-describedby="${name}-err"` : hint ? `aria-describedby="${name}-hint"` : '' %>>
+            <% if (hint && !errors[name]) { %><span class="hint" id="<%= name %>-hint"><%= hint %></span><% } %>
+            <span class="field-error" id="<%= name %>-err"><%= errors[name] || '' %></span>
+          </div>
+        <% } %>
+        <% f('displayName', 'Name', 'text', 'name') %>
+        <% f('email', 'Email', 'email', 'email') %>
+        <% f('password', 'Password', 'password', 'new-password', 'At least 8 characters, with a letter and a number.') %>
+        <% f('confirmPassword', 'Repeat password', 'password', 'new-password') %>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" data-busy>Create account</button>
+        <p class="hint mt-3">By creating an account you agree to our <a href="/privacy">privacy notice</a>. Ironworks only sets a login cookie.</p>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="/login<%= next !== '/app' ? '?next=' + encodeURIComponent(next) : '' %>">Log in</a></p>
+    </div>
+  </div>
+</main>
+<%- include('../partials/public-end') %>

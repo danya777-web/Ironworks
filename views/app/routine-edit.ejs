@@ -1,0 +1,7 @@
+<%- include('../partials/head') %>
+<%- include('../partials/app-start') %>
+<nav class="breadcrumbs mt-0" aria-label="Breadcrumb"><ol><li><a href="/app/routines">Routines</a></li><li aria-current="page"><%= routine.title %></li></ol></nav>
+<div data-routine-editor data-routine-id="<%= routine.id %>">
+  <div class="skeleton sk-title"></div><div class="skeleton sk-block mb-2"></div><div class="skeleton sk-block"></div>
+</div>
+<%- include('../partials/app-end', { script: 'routine-edit' }) %>
