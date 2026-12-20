@@ -1,0 +1,39 @@
+# Render Blueprint: a free Node web service + a free Render PostgreSQL database.
+# Everything is wired automatically – no values have to be typed in.
+# Note: Render's free PostgreSQL expires 30 days after creation (upgrade it or
+# switch DATABASE_URL to another PostgreSQL, e.g. Neon, to keep the data longer).
+databases:
+  - name: ironworks-db
+    plan: free
+    region: frankfurt
+    databaseName: ironworks
+    user: ironworks
+    postgresMajorVersion: "16"
+    ipAllowList: [] # only reachable from Render's private network, not from the internet
+
+services:
+  - type: web
+    name: ironworks
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    # setup = migrations + first wger import + demo data (each step is skipped when already done)
+    startCommand: npm run setup && npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ironworks-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@ironworks.app
+      - key: ADMIN_PASSWORD
+        generateValue: true # random; read it in Render → ironworks → Environment
